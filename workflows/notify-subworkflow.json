@@ -1,0 +1,83 @@
+{
+  "name": "Notify (sub-workflow)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Notify (sub-workflow)\nOne place for outgoing notifications. Callers pass a title and a message. To change the channel, edit this workflow only.",
+        "height": 380,
+        "width": 620,
+        "color": 5
+      },
+      "id": "5b0c1c5e-7c1f-4f0b-9a57-1d2f3a4b5c01",
+      "name": "Note - purpose",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "title"
+            },
+            {
+              "name": "message"
+            }
+          ]
+        }
+      },
+      "id": "5b0c1c5e-7c1f-4f0b-9a57-1d2f3a4b5c02",
+      "name": "When called by another workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{ (() => {\n  const esc = (v) => String(v ?? 'n/a').slice(0, 1500).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n  return '<b>' + esc($json.title) + '</b>\\n\\n' + esc($json.message);\n})() }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "5b0c1c5e-7c1f-4f0b-9a57-1d2f3a4b5c03",
+      "name": "Send notification (Telegram)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        300,
+        260
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "When called by another workflow": {
+      "main": [
+        [
+          {
+            "node": "Send notification (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "active": false
+}
