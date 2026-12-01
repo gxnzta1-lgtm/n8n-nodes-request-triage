@@ -1,0 +1,39 @@
+{
+	"name": "n8n-nodes-request-triage",
+	"version": "0.1.0",
+	"description": "n8n node that checks an LLM triage result before the request is routed",
+	"license": "MIT",
+	"homepage": "https://github.com/gxnzta1-lgtm/n8n-nodes-request-triage#readme",
+	"keywords": ["n8n-community-node-package"],
+	"author": {
+		"name": "João Henriques"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/gxnzta1-lgtm/n8n-nodes-request-triage.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "vitest run"
+	},
+	"files": ["dist"],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": false,
+		"nodes": ["dist/nodes/TriageValidator/TriageValidator.node.js"]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"typescript": "5.9.3",
+		"vitest": "^3.2.4"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
